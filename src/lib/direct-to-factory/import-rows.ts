@@ -166,11 +166,24 @@ export function parseOfferRows(rows: string[][]): { rows: ParsedOfferRow[]; erro
       priceMarkup = parts.priceMarkup as number;
       profitDeduction = parts.profitDeduction as number;
       const calculated = offerPriceFromParts(factoryPrice, priceMarkup, profitDeduction);
-      if (calculated === null) {
+      if (calculated === null && factoryPrice === 0 && priceMarkup === 0 && profitDeduction > 0) {
+        const sheetPrice = cell('price');
+        if (index.price === -1 || sheetPrice === '') {
+          errors.push({ line, message: 'ต้องระบุ ราคาล่าสุด' });
+          return;
+        }
+        const parsedSheetPrice = priceNumber(sheetPrice);
+        if (parsedSheetPrice === null) {
+          errors.push({ line, message: `ราคาไม่ถูกต้อง: ${sheetPrice}` });
+          return;
+        }
+        price = parsedSheetPrice;
+      } else if (calculated === null) {
         errors.push({ line, message: 'หักส่วนต่างมากกว่าราคาโรงงานบวกเพิ่ม' });
         return;
+      } else {
+        price = calculated;
       }
-      price = calculated;
     } else {
       const normalizedPrice = priceNumber(cell('price'));
       if (normalizedPrice === null) {

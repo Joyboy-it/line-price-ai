@@ -79,6 +79,24 @@ describe('parseOfferRows', () => {
     expect(result.errors).toEqual([{ line: 2, message: 'หักส่วนต่างมากกว่าราคาโรงงานบวกเพิ่ม' }]);
   });
 
+  it('keeps the sheet latest price when factory price and markup are zero but the deduction is positive', () => {
+    const header = ['โรงงานปลายทาง', 'สินค้า', 'ชื่อตัวแทน', 'ราคาโรงงาน', 'ราคาบวกเพิ่ม', 'หักส่วนต่างกำไร', 'ราคาล่าสุด'];
+    const zero = parseOfferRows([header, ['Prime', 'SUS 201', '1', '0', '0', '5', '0']]);
+    const fromSheet = parseOfferRows([header, ['Prime', 'SUS 201', '1', '0', '0', '5', '12.5']]);
+    const missing = parseOfferRows([
+      ['โรงงานปลายทาง', 'สินค้า', 'ชื่อตัวแทน', 'ราคาโรงงาน', 'ราคาบวกเพิ่ม', 'หักส่วนต่างกำไร'],
+      ['Prime', 'SUS 201', '1', '0', '0', '5'],
+    ]);
+    const blank = parseOfferRows([header, ['Prime', 'SUS 201', '1', '0', '0', '5', '']]);
+
+    expect(zero.errors).toEqual([]);
+    expect(zero.rows[0]).toMatchObject({ price: 0, factoryPrice: 0, priceMarkup: 0, profitDeduction: 5 });
+    expect(fromSheet.errors).toEqual([]);
+    expect(fromSheet.rows[0]).toMatchObject({ price: 12.5, factoryPrice: 0, priceMarkup: 0, profitDeduction: 5 });
+    expect(missing.errors).toEqual([{ line: 2, message: 'ต้องระบุ ราคาล่าสุด' }]);
+    expect(blank.errors).toEqual([{ line: 2, message: 'ต้องระบุ ราคาล่าสุด' }]);
+  });
+
   it('reports the same factory + product + agent appearing twice', () => {
     const result = parseOfferRows([
       HEADER,
