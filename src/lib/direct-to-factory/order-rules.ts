@@ -42,7 +42,7 @@ export function canStaffCancel(role: string, order: Pick<FactoryOrderRecord, 'co
 
 /**
  * The only shape that may leave the server on customer routes.
- * Price, agent, PO and delivery note numbers are back-office data.
+ * Customers see PO and delivery note numbers. Price, agent and offer internals stay back-office.
  */
 export function toCustomerView(order: FactoryOrderRecord, files: FactoryOrderFileRecord[]): CustomerOrderView {
   return {
@@ -54,6 +54,8 @@ export function toCustomerView(order: FactoryOrderRecord, files: FactoryOrderFil
     product_name: order.product_name,
     license_plate: order.license_plate,
     customer_note: order.customer_note,
+    po_number: order.po_number,
+    delivery_note_number: order.delivery_note_number,
     has_form_file: order.form_file_path !== null,
     form_file_name: order.form_file_name,
     confirmed_date: order.confirmed_date,

@@ -97,16 +97,25 @@ describe('cancelling an order', () => {
 });
 
 describe('toCustomerView', () => {
-  it('never exposes price, agent, PO or delivery note numbers', () => {
+  it('never exposes price, agent or offer internals', () => {
     const view = toCustomerView(order(), []);
     const keys = Object.keys(view);
 
-    for (const hidden of ['price', 'agent_id', 'agent_name', 'po_number', 'delivery_note_number', 'offer_id', 'form_file_path']) {
+    for (const hidden of ['price', 'agent_id', 'agent_name', 'offer_id', 'form_file_path']) {
       expect(keys).not.toContain(hidden);
     }
     expect(JSON.stringify(view)).not.toContain('9.73');
-    expect(JSON.stringify(view)).not.toContain('PO-777');
-    expect(JSON.stringify(view)).not.toContain('DN-555');
+  });
+
+  it('passes PO and delivery note numbers through, including when they are empty', () => {
+    const view = toCustomerView(order(), []);
+    expect(view.po_number).toBe('PO-777');
+    expect(view.delivery_note_number).toBe('DN-555');
+
+    const empty = toCustomerView(order({ po_number: null, delivery_note_number: null }), []);
+    expect(empty.po_number).toBeNull();
+    expect(empty.delivery_note_number).toBeNull();
+    expect(JSON.stringify(empty)).not.toContain('9.73');
   });
 
   it('keeps what the customer entered, the form file name and the edit flag', () => {

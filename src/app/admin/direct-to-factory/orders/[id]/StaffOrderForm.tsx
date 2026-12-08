@@ -151,7 +151,7 @@ export default function StaffOrderForm({ order, files, initialOffers, factories,
       <form onSubmit={save} className="card p-4 sm:p-6">
         <h2 className="font-semibold text-gray-800 mb-1">ส่วนของ ส.เจริญ</h2>
         <p className="text-sm text-gray-600 mb-4">
-          เมื่อใส่วันที่ยืนยันแล้ว ลูกค้าจะแก้ไขหรือยกเลิกรายการไม่ได้ ตัวแทน ราคา เลข PO และเลขใบนำส่งลูกค้าไม่เห็น
+          เมื่อใส่วันที่ยืนยันแล้ว ลูกค้าจะแก้ไขหรือยกเลิกรายการไม่ได้ ตัวแทนและราคาลูกค้าไม่เห็น เลข PO และเลขใบนำส่งแสดงในการ์ดเอกสารเข้าโรงงาน
         </p>
         <fieldset disabled={readOnly} className="grid gap-4 sm:grid-cols-2">
           <Field id="confirmed_date" label="วันที่ยืนยัน">

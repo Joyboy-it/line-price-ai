@@ -19,6 +19,11 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
+function displayRef(value: string | null): string {
+  const text = value?.trim() ?? '';
+  return text.length > 0 ? text : 'ยังไม่มี';
+}
+
 const FILE_KIND_LABELS = { delivery_note: 'ใบนำส่ง', attachment: 'ไฟล์แนบ' } as const;
 
 export default async function FactoryOrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -45,6 +50,10 @@ export default async function FactoryOrderDetailPage({ params }: { params: Promi
 
       <section className="card p-4 sm:p-6">
         <h2 className="font-semibold text-gray-800 mb-2">เอกสารเข้าโรงงาน</h2>
+        <dl className="divide-y divide-gray-100 mb-4">
+          <Row label="เลข PO" value={displayRef(order.po_number)} />
+          <Row label="เลขใบนำส่ง" value={displayRef(order.delivery_note_number)} />
+        </dl>
         {order.has_form_file ? (
           <a href={`/api/direct-to-factory/orders/${order.id}/form`} className="btn-primary inline-flex items-center gap-2 min-h-[44px]">
             <Download className="w-4 h-4" />

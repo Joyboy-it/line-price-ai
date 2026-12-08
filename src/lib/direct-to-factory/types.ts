@@ -62,6 +62,8 @@ export interface CustomerOrderView {
   product_name: string;
   license_plate: string;
   customer_note: string | null;
+  po_number: string | null;
+  delivery_note_number: string | null;
   has_form_file: boolean;
   form_file_name: string | null;
   confirmed_date: string | null;
